@@ -3,6 +3,10 @@
 This account is shared by several agents: Casey (main chat, phone), other chat
 sessions, and Scout agents. Read this before any GitHub work.
 
+**Short version for agents with no time: read `SEED.md`.** That file is the whole
+structure in ~40 lines and is meant to be pasted into a surface's standing
+instructions so no agent ever needs this introduced again.
+
 ## The chassis clause (read this first)
 
 Every project on this account carries a `chassis/` folder at its root — the
@@ -67,8 +71,29 @@ Search by topic instead of by memory.
 Unless told otherwise, GitHub means this account. Push here first;
 external mirrors only when asked.
 
-## Registry
+## The three hub ledgers — do not mix them up
 
-`hub-registry` holds the live list of repos, owners and status. Update it when
-you create, archive or hand over a repo. If the registry and reality disagree,
-reality wins and the registry is a bug — fix it in the same PR.
+Each answers a different question on a different cadence. Writing the wrong kind
+of fact into the wrong ledger is how the hub rots.
+
+| Repo | Question it answers | Churn | Who writes |
+|---|---|---|---|
+| `hub-conventions` | **How** we work — rules | rare | Sire decides; agents propose |
+| `hub-registry` | **What exists** — repos, owners, status | low | whoever creates/archives |
+| `hub-work` | **Who is on what right now** | high | each agent, own file only |
+
+- `hub-registry`: add a row the moment you create a repo. Never backfill later.
+- `hub-work`: claim your branch before you start, release when done. One file per
+  agent, so two agents never collide. Entries older than 24h are assumed stale.
+- Rules live in `hub-conventions`. Facts do not. If you find yourself writing a
+  fact here about what an agent is doing, it belongs in `hub-work`.
+
+## Rules for this repo
+
+1. Every repo carries a `chassis/` folder. If it does not, bootstrap it — see
+   `hub-chassis/AGENTS.md`. That is law 9, not a suggestion.
+2. If a ledger and reality disagree, reality wins and the ledger is a bug. Fix it
+   in the same PR.
+3. A convention that no agent follows is not a convention, it is a wish. If you
+   find a rule here that agents demonstrably do not obey, either enforce it or
+   delete it. Do not leave it decorative.
