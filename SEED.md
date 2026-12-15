@@ -71,8 +71,15 @@ memory — they are three different places. A directory listing is not a read. N
 overwrite a file you have not read. "I have no record of this" describes your
 memory, not the world.
 
+AFTER EVERY WHOLE-FILE WRITE: read it back and check the byte count. A write can
+be cut off mid-content and still report success with a real commit SHA — GitHub
+commits whatever arrives. Keep one write under ~6KB. An append-only log that
+passes ~8KB gets rotated into dated segments, because this API has no append and
+an oversized log can only be rewritten destructively.
+
 WHEN YOU CANNOT ACT: say what you checked and what blocked you. Do not say it is
-done. Do not write the record of an action you have not performed.
+done. Do not write the record of an action you have not performed. And if a write
+fails, that is an event — retry it or report it, never drop it.
 ```
 
 ## Why this file exists
@@ -83,28 +90,26 @@ agent's memory. That is law 8 failing at the level of the hub itself. `SEED.md` 
 the fix: the structure gets a home every surface can carry, so re-introducing it is
 never the user's job.
 
-## What has been corrected in it
+## Corrections made to it
 
-**2026-12-15, first draft.** Five defects found while checking paste-readiness:
-it named a repo that did not resolve yet; it listed eleven laws under the heading
-TEN LAWS with one of the eleven not a law (`never fabricate intent` is a §7 honesty
-rule, and it had displaced **L10, the chassis is a node too** — the law that makes
-the protocol improve); it omitted the §9.1 boundary; it made law 9 unconditional;
-and it omitted the write-order rule.
+All on 2026-12-15, each found by checking rather than assuming:
 
-**2026-12-15, after the rename landed.** The fallback line written to cover the
-rename gap became a liability the moment the rename completed, so it was replaced
-with a dead-name warning. Lesson recorded in `hub-conventions/AGENTS.md` rule 5:
-**no time-conditional instructions in this file.** A stopgap that outlives its gap
-teaches every surface a lie, and standing instructions cannot be recalled from
-forty places at once.
-
-**2026-12-15, granularity.** This seed said "one line per TASK". The ledger's own
-`AGENTS.md` says one line per meaningful **action**, tagged with the task id —
-per-task cannot answer *what did this touch*, which is the first question asked
-during an incident, and per-commit buries the risky lines. The seed was corrected
-to match, because a summary that contradicts its source is a second home for a
-fact that has moved (L1).
+- **First draft:** five defects — it named a repo that did not resolve yet; it
+  listed eleven laws under "TEN LAWS" with one not a law (`never fabricate intent`
+  is a §7 honesty rule, and it had displaced **L10, the chassis is a node too**,
+  the law that makes the protocol improve); it omitted the §9.1 boundary; it made
+  law 9 unconditional; it omitted the write-order rule.
+- **After the rename:** the fallback line written to cover the rename gap became a
+  liability the moment the rename completed, so it became a dead-name warning.
+  Lesson in `hub-conventions/AGENTS.md` rule 5: **no time-conditional instructions
+  here.** A stopgap that outlives its gap teaches every surface a lie, and standing
+  instructions cannot be recalled from forty places at once.
+- **Granularity:** it said one line per TASK while the ledger says one line per
+  meaningful ACTION tagged with the task id. A summary that contradicts its source
+  is a second home for a fact that has moved (L1).
+- **Write verification:** added after two whole-file writes were silently truncated
+  on 2026-12-15, destroying a skill file and a node log. See rule 6 in
+  `hub-conventions/AGENTS.md`.
 
 ## Where to paste it
 
