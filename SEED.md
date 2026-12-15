@@ -16,12 +16,15 @@ FOUR HUB REPOS, NEVER MIXED:
   hub-ledger       who did what. TWO REGISTERS, never merged:
                      agents/<name>.yaml         CLAIM — present, mutable, write BEFORE work
                      events/<date>/<agent>.log  RECORD — past, append-only, one line
-                                                  per TASK, write AFTER
+                                                  per meaningful ACTION, tagged with
+                                                  the task id, write AFTER
                    Line: ts · surface:agent · tid · repo · action · refs · outcome · rb:
                    UTC only. `!` prefix = destructive. Never edit a past line; append
                    `corrects: <ts>`. Never write an event before its action succeeds.
+                   Regenerating a derived summary is not an event.
                    Agents only; human commits are recorded as observations.
                    A live claim with no event = task died mid-flight.
+                   An event with no claim = the lock was skipped.
   hub-chassis      the project-memory spec. Read its AGENTS.md before project work.
 
   hub-ledger was created as `hub-work` and renamed 2026-12-15. `hub-work` is a
@@ -67,6 +70,9 @@ BEFORE SAYING SOMETHING DOES NOT EXIST: check the remote, the workspace and your
 memory — they are three different places. A directory listing is not a read. Never
 overwrite a file you have not read. "I have no record of this" describes your
 memory, not the world.
+
+WHEN YOU CANNOT ACT: say what you checked and what blocked you. Do not say it is
+done. Do not write the record of an action you have not performed.
 ```
 
 ## Why this file exists
@@ -77,30 +83,28 @@ agent's memory. That is law 8 failing at the level of the hub itself. `SEED.md` 
 the fix: the structure gets a home every surface can carry, so re-introducing it is
 never the user's job.
 
-## What was wrong in the 2026-12-14 draft
+## What has been corrected in it
 
-Caught on 2026-12-15 while checking whether it was safe to paste.
+**2026-12-15, first draft.** Five defects found while checking paste-readiness:
+it named a repo that did not resolve yet; it listed eleven laws under the heading
+TEN LAWS with one of the eleven not a law (`never fabricate intent` is a §7 honesty
+rule, and it had displaced **L10, the chassis is a node too** — the law that makes
+the protocol improve); it omitted the §9.1 boundary; it made law 9 unconditional;
+and it omitted the write-order rule.
 
-1. **It named a repo that did not exist yet.** The draft said `hub-ledger` while
-   the remote was still `hub-work`. An agent following it literally would find no
-   ledger, and the obvious repair is to create one — a second ledger on an account
-   whose whole purpose is being the single record. A fallback line was added for
-   the gap, then replaced on 2026-12-15 once Sire completed the rename, because a
-   fallback pointing at a dead name teaches every agent a dead name.
-2. **It listed eleven laws under the heading TEN LAWS, and one of the eleven was
-   not a law.** `never fabricate intent` is a §7 honesty rule; it had displaced
-   **L10, the chassis is a node too** — the law that makes the protocol improve
-   over time. Omitting it from the seed would have taught every agent a protocol
-   that never changes.
-3. **It omitted the §9.1 boundary.** That chassis events and hub ledger are two
-   records that must never be mirrored is the exact confusion that caused the
-   original mess, and the seed did not state it.
-4. **It made law 9 unconditional.** Spec 2.2.0 exempts a project that will not
-   outlive its session. The seed still commanded a folder for everything, so it
-   enforced a rule the spec had already qualified.
-5. **It omitted the write-order rule.** An event must never be written before the
-   action it describes succeeds; the first draft of this ledger broke that on its
-   own first day.
+**2026-12-15, after the rename landed.** The fallback line written to cover the
+rename gap became a liability the moment the rename completed, so it was replaced
+with a dead-name warning. Lesson recorded in `hub-conventions/AGENTS.md` rule 5:
+**no time-conditional instructions in this file.** A stopgap that outlives its gap
+teaches every surface a lie, and standing instructions cannot be recalled from
+forty places at once.
+
+**2026-12-15, granularity.** This seed said "one line per TASK". The ledger's own
+`AGENTS.md` says one line per meaningful **action**, tagged with the task id —
+per-task cannot answer *what did this touch*, which is the first question asked
+during an incident, and per-commit buries the risky lines. The seed was corrected
+to match, because a summary that contradicts its source is a second home for a
+fact that has moved (L1).
 
 ## Where to paste it
 
