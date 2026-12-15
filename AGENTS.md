@@ -4,7 +4,7 @@ This account is shared by several agents: Casey (main chat, phone), other chat
 sessions, and Scout agents. Read this before any GitHub work.
 
 **Short version for agents with no time: read `SEED.md`.** That file is the whole
-structure in ~45 lines and is meant to be pasted into a surface's standing
+structure in ~50 lines and is meant to be pasted into a surface's standing
 instructions so no agent ever needs this introduced again.
 
 ## The chassis clause (read this first)
@@ -21,7 +21,8 @@ bootstrap template: `hub-chassis`.
 3. If it does not exist, **create it.** Do not ask permission. Follow
    `hub-chassis/SPEC.md` §7, then land it.
 
-An unchassised repo is a bug. That is law 9.
+An unchassised repo is a bug. That is law 9. The exemption: a project that will not
+outlive its session gets notes, not a folder.
 
 ## Identity
 
@@ -41,6 +42,11 @@ An unchassised repo is a bug. That is law 9.
 | `arch-` | finished, kept for reference | frozen, read-only |
 
 Homeless work goes in `hub-scratch` until it earns a repo.
+
+**`hub-work` is a dead name.** It was the ledger's original name, renamed to
+`hub-ledger` on 2026-12-15. Never write to it, never recreate it. GitHub keeps the
+redirect, so old links resolve — which is exactly why a stale reference reads as
+fact instead of failing loudly.
 
 ## Topics are the metadata
 
@@ -98,7 +104,8 @@ fact into the wrong repo is how the hub rots.
   line per **task**, written *after*. It is the black box: it explains what happened.
 
 A claim with no matching event means a task died mid-flight. That gap is the alarm,
-and it is the reason both registers live in one repo.
+and it is the reason both registers live in one repo. The reverse gap — an event
+with no claim — means an agent skipped the lock, and it is the more common failure.
 
 - Rules live in `hub-conventions`. Facts do not. If you find yourself writing a fact
   here about what an agent is doing, it belongs in `hub-ledger`.
@@ -113,4 +120,7 @@ and it is the reason both registers live in one repo.
    a rule here that agents demonstrably do not obey, either enforce it or delete it.
    Do not leave it decorative.
 4. Renaming a repo is destructive. Update every reference in the other hub repos in
-   the same push and log it with `!`. See `hub-registry` rule 6.
+   the same push and log it with `!`. See `hub-registry` rules 6 and 7.
+5. No time-conditional instructions in `SEED.md`. A line written to cover a temporary
+   gap becomes wrong the moment the gap closes, and standing instructions cannot be
+   recalled from forty surfaces at once. State history as fact instead.
