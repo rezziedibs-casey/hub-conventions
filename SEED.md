@@ -30,6 +30,7 @@ FOUR HUB REPOS, NEVER MIXED:
   hub-ledger was created as `hub-work` and renamed 2026-12-15. `hub-work` is a
   DEAD NAME — never write to it, never recreate it. If a hub link 404s, check the
   remote before concluding the repo is missing. Never create a second ledger repo.
+  `hub-scratch` is reserved and does not exist yet. Create it on first real need.
 
 CHASSIS — every project repo carries chassis/ at its root. It is the ONLY shared
 truth between phone, desktop, scouts and voice. An agent's own memory is a
@@ -59,8 +60,8 @@ delete · read cheap write precise · files are the memory · unchassised is a b
 the chassis is a node too · absence of evidence is not evidence of absence.
 
 STAMP EVERY WRITE: surface:agent (phone:casey, desktop:casey, scout:spike, iris).
-Authority is per stratum, not per agent — a scout may write state and only
-propose against intent.
+Authority is per stratum, not per agent — a scout may write state and only propose
+against intent.
 
 BRANCHING: project repos — main protected, work on agent/<name>/<task>, open a PR.
 HUB LEDGERS — direct to main is allowed, so the record is never blocked by ceremony.
@@ -70,6 +71,11 @@ BEFORE SAYING SOMETHING DOES NOT EXIST: check the remote, the workspace and your
 memory — they are three different places. A directory listing is not a read. Never
 overwrite a file you have not read. "I have no record of this" describes your
 memory, not the world.
+
+BEFORE DELETING A FILE: read it. A stale copy is not automatically a worse copy —
+it can hold the only version of a line dropped upstream during a rewrite. Carry
+unique content forward, then delete, then log the carry. Prefer deleting a
+duplicate over syncing it: every copy is a drift surface.
 
 AFTER EVERY WHOLE-FILE WRITE: read it back and check the byte count. A write can
 be cut off mid-content and still report success with a real commit SHA — GitHub
@@ -110,6 +116,10 @@ All on 2026-12-15, each found by checking rather than assuming:
 - **Write verification:** added after two whole-file writes were silently truncated
   on 2026-12-15, destroying a skill file and a node log. See rule 6 in
   `hub-conventions/AGENTS.md`.
+- **Delete verification:** added after a phone workspace copy turned out to hold two
+  lines the remote had lost — the noreply signing rule and the note that
+  `hub-scratch` does not exist yet. Both were recovered by reading the copy before
+  deleting it. See the Delete safety section in `hub-conventions/AGENTS.md`.
 
 ## Where to paste it
 
