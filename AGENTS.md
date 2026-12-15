@@ -29,6 +29,7 @@ outlive its session gets notes, not a folder.
 - Account: the machine account. It belongs to the agents, not to a human.
 - One identity, many surfaces. Git cannot tell agents apart, so identity lives in
   `hub-ledger`. If you are not in the ledger, you do not exist to the other agents.
+- Sign commits with the machine account's noreply address.
 - Never commit personal files, credentials, or anything not already in a repo.
 
 ## Repo naming
@@ -42,6 +43,9 @@ outlive its session gets notes, not a folder.
 | `arch-` | finished, kept for reference | frozen, read-only |
 
 Homeless work goes in `hub-scratch` until it earns a repo.
+**`hub-scratch` does not exist yet.** It is reserved. Create it on first real need,
+not before — an empty repo is noise in the registry. Do not write paths into it
+assuming it is there.
 
 **`hub-work` is a dead name.** It was the ledger's original name, renamed to
 `hub-ledger` on 2026-12-15. Never write to it, never recreate it. GitHub keeps the
@@ -128,6 +132,18 @@ while writing the rules meant to prevent it.
    in the record that looks like nothing happened.
 6. **Never describe a fix you have not applied.** Say what you did, with the SHA.
    "The node was created" is a claim about the remote, not about your intentions.
+
+## Delete safety
+
+Recovered the same day this was written, from the copy it is about.
+
+1. **Read a copy before deleting it.** A stale copy is not automatically a worse
+   copy. It can hold the only version of a line that was dropped upstream during a
+   rewrite. Deleting without reading turns drift into loss.
+2. **Carry unique content forward first**, then delete, then log the carry so the
+   next agent can see the line moved rather than vanished.
+3. Prefer deleting a duplicate over syncing it. Every copy is a drift surface; two
+   files that must be updated together will eventually be updated once.
 
 ## Rules for this repo
 
