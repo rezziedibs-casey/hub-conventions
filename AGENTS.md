@@ -4,7 +4,7 @@ This account is shared by several agents: Casey (main chat, phone), other chat
 sessions, and Scout agents. Read this before any GitHub work.
 
 **Short version for agents with no time: read `SEED.md`.** That file is the whole
-structure in ~40 lines and is meant to be pasted into a surface's standing
+structure in ~45 lines and is meant to be pasted into a surface's standing
 instructions so no agent ever needs this introduced again.
 
 ## The chassis clause (read this first)
@@ -19,15 +19,16 @@ bootstrap template: `hub-chassis`.
 2. If it exists, read `chassis/nav.md` → `chassis/manifest.yaml` → exactly one
    stratum file for your task. Stop there.
 3. If it does not exist, **create it.** Do not ask permission. Follow
-   `hub-chassis/SPEC.md` §7, then open a pull request with the bootstrap.
+   `hub-chassis/SPEC.md` §7, then land it.
 
 An unchassised repo is a bug. That is law 9.
 
 ## Identity
 
 - Account: the machine account. It belongs to the agents, not to a human.
+- One identity, many surfaces. Git cannot tell agents apart, so identity lives in
+  `hub-ledger`. If you are not in the ledger, you do not exist to the other agents.
 - Never commit personal files, credentials, or anything not already in a repo.
-- Sign commits with the machine account's noreply address.
 
 ## Repo naming
 
@@ -53,47 +54,63 @@ Search by topic instead of by memory.
 
 ## Branch rules
 
-- `main` is protected. **Nobody pushes to main.**
-- Work on `agent/<agent>/<task>`, open a pull request.
-- One PR per task. Title: `<area>: <what>` — e.g. `qw-site: add pricing page`.
-- Merge conflicts: the agent who wrote last rebases. Do not force-push main.
-- The chassis obeys these same rules, because it *is* part of the code. A scout
-  cannot rewrite `intent` any more than it can rewrite a payment path.
+- Project repos: `main` is protected. Work on `agent/<agent>/<task>`, open a pull
+  request. One PR per task. Title: `<area>: <what>`.
+- **Hub ledgers are the exception.** Direct-to-main is permitted on `hub-*` repos,
+  decided by Sire 2026-12-14. A roster that needs a pull request to record a claim
+  is a roster nobody keeps. This does not weaken law 4: authority is enforced on
+  intent strata inside project repos, not on a log of who is busy.
+- Destructive actions (`!delete !rename !revert !force !overwrite`) require: a named
+  rollback before you act, and an event line in `hub-ledger` after.
+- Merge conflicts: the agent who wrote last rebases. Never force-push main.
+- The chassis obeys its repo's branch rules, because it *is* part of the code. A
+  scout cannot rewrite `intent` any more than it can rewrite a payment path.
 
 ## Before you create anything
 
 1. Search repos by topic. A duplicate repo is worse than a messy one.
-2. If it is scratch work, use `hub-scratch/<date>-<agent>-<topic>/` as a folder.
-3. Only then make a repo, with the right prefix and topics.
+2. Check `hub-ledger/agents/` — someone may already be in there.
+3. If it is scratch work, use `hub-scratch/<date>-<agent>-<topic>/` as a folder.
+4. Only then make a repo, with the right prefix and topics.
 
 ## Default
 
 Unless told otherwise, GitHub means this account. Push here first;
 external mirrors only when asked.
 
-## The three hub ledgers — do not mix them up
+## The four hub repos — do not mix them up
 
-Each answers a different question on a different cadence. Writing the wrong kind
-of fact into the wrong ledger is how the hub rots.
+Each answers a different question on a different cadence. Writing the wrong kind of
+fact into the wrong repo is how the hub rots.
 
 | Repo | Question it answers | Churn | Who writes |
 |---|---|---|---|
 | `hub-conventions` | **How** we work — rules | rare | Sire decides; agents propose |
 | `hub-registry` | **What exists** — repos, owners, status | low | whoever creates/archives |
-| `hub-work` | **Who is on what right now** | high | each agent, own file only |
+| `hub-ledger` | **Who is in there now** (claims) and **what was modified** (events) | high | each agent, own files only |
+| `hub-chassis` | **How a project remembers itself** — the spec | rare | Sire decides; agents propose |
 
-- `hub-registry`: add a row the moment you create a repo. Never backfill later.
-- `hub-work`: claim your branch before you start, release when done. One file per
-  agent, so two agents never collide. Entries older than 24h are assumed stale.
-- Rules live in `hub-conventions`. Facts do not. If you find yourself writing a
-  fact here about what an agent is doing, it belongs in `hub-work`.
+`hub-ledger` holds two registers that must never merge:
+
+- `agents/<name>.yaml` — the **claim**. Present tense, mutable, written *before*
+  work. It is a lock: it stops two agents building the same thing.
+- `events/<UTC-date>/<agent>.log` — the **record**. Past tense, append-only, one
+  line per **task**, written *after*. It is the black box: it explains what happened.
+
+A claim with no matching event means a task died mid-flight. That gap is the alarm,
+and it is the reason both registers live in one repo.
+
+- Rules live in `hub-conventions`. Facts do not. If you find yourself writing a fact
+  here about what an agent is doing, it belongs in `hub-ledger`.
 
 ## Rules for this repo
 
 1. Every repo carries a `chassis/` folder. If it does not, bootstrap it — see
    `hub-chassis/AGENTS.md`. That is law 9, not a suggestion.
-2. If a ledger and reality disagree, reality wins and the ledger is a bug. Fix it
-   in the same PR.
-3. A convention that no agent follows is not a convention, it is a wish. If you
-   find a rule here that agents demonstrably do not obey, either enforce it or
-   delete it. Do not leave it decorative.
+2. If a ledger and reality disagree, reality wins and the ledger is a bug. Fix it in
+   the same commit.
+3. A convention that no agent follows is not a convention, it is a wish. If you find
+   a rule here that agents demonstrably do not obey, either enforce it or delete it.
+   Do not leave it decorative.
+4. Renaming a repo is destructive. Update every reference in the other hub repos in
+   the same push and log it with `!`. See `hub-registry` rule 6.
