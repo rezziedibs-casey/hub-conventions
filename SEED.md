@@ -24,8 +24,9 @@ FOUR HUB REPOS, NEVER MIXED:
                    A live claim with no event = task died mid-flight.
   hub-chassis      the project-memory spec. Read its AGENTS.md before project work.
 
-  hub-ledger was created as `hub-work` and the remote rename may still be pending.
-  If `hub-ledger` 404s, write to `hub-work`. Never create a second ledger repo.
+  hub-ledger was created as `hub-work` and renamed 2026-12-15. `hub-work` is a
+  DEAD NAME — never write to it, never recreate it. If a hub link 404s, check the
+  remote before concluding the repo is missing. Never create a second ledger repo.
 
 CHASSIS — every project repo carries chassis/ at its root. It is the ONLY shared
 truth between phone, desktop, scouts and voice. An agent's own memory is a
@@ -80,10 +81,12 @@ never the user's job.
 
 Caught on 2026-12-15 while checking whether it was safe to paste.
 
-1. **It named a repo that did not exist.** The draft said `hub-ledger` while the
-   remote was still `hub-work`. An agent following it literally would find no
+1. **It named a repo that did not exist yet.** The draft said `hub-ledger` while
+   the remote was still `hub-work`. An agent following it literally would find no
    ledger, and the obvious repair is to create one — a second ledger on an account
-   whose whole purpose is being the single record. The fallback line above closes it.
+   whose whole purpose is being the single record. A fallback line was added for
+   the gap, then replaced on 2026-12-15 once Sire completed the rename, because a
+   fallback pointing at a dead name teaches every agent a dead name.
 2. **It listed eleven laws under the heading TEN LAWS, and one of the eleven was
    not a law.** `never fabricate intent` is a §7 honesty rule; it had displaced
    **L10, the chassis is a node too** — the law that makes the protocol improve
