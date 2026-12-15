@@ -101,14 +101,33 @@ fact into the wrong repo is how the hub rots.
 - `agents/<name>.yaml` — the **claim**. Present tense, mutable, written *before*
   work. It is a lock: it stops two agents building the same thing.
 - `events/<UTC-date>/<agent>.log` — the **record**. Past tense, append-only, one
-  line per **task**, written *after*. It is the black box: it explains what happened.
+  line per meaningful **action** tagged with the `tid`, written *after*. It is the
+  black box: it explains what happened.
 
 A claim with no matching event means a task died mid-flight. That gap is the alarm,
 and it is the reason both registers live in one repo. The reverse gap — an event
-with no claim — means an agent skipped the lock, and it is the more common failure.
+with no claim — means an agent skipped the lock.
 
-- Rules live in `hub-conventions`. Facts do not. If you find yourself writing a fact
-  here about what an agent is doing, it belongs in `hub-ledger`.
+## Write safety
+
+This section exists because on 2026-12-15 an agent silently destroyed two files
+while writing the rules meant to prevent it.
+
+1. **Never overwrite a file you have not read in this session.** Read first, and
+   pass the returned SHA with the write.
+2. **Read back after every whole-file write.** Check the byte count against what
+   you sent. A write larger than your output budget is cut off mid-content, and
+   GitHub commits whatever arrives and reports `succeeded` with a real SHA. The
+   success response is not evidence of completeness. Only the read-back is.
+3. **Keep one write under ~6KB.** If a file is bigger, write less of it or split it.
+4. **Rotate an append-only register at ~8KB.** This API has no append, so every
+   append is a whole-file rewrite, and a log past the safe write size can only be
+   extended destructively. Move whole segments to `archive/`, content unchanged,
+   log the move as `!archive`.
+5. **A failed write is an event.** Retry it or report it. Dropping it leaves a gap
+   in the record that looks like nothing happened.
+6. **Never describe a fix you have not applied.** Say what you did, with the SHA.
+   "The node was created" is a claim about the remote, not about your intentions.
 
 ## Rules for this repo
 
@@ -124,3 +143,5 @@ with no claim — means an agent skipped the lock, and it is the more common fai
 5. No time-conditional instructions in `SEED.md`. A line written to cover a temporary
    gap becomes wrong the moment the gap closes, and standing instructions cannot be
    recalled from forty surfaces at once. State history as fact instead.
+6. Rules that exist because an agent broke them say so, in this file. A rule with no
+   origin story reads as arbitrary and gets ignored the first time it is inconvenient.
