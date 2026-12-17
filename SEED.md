@@ -4,14 +4,14 @@ Paste this into any agent's standing instructions. It is the minimum an agent
 needs to never be re-introduced to this setup. Deep detail is one fetch away.
 
 Tracks **chassis spec 2.2.0**. On every spec bump, re-check this file against the
-four repos; it is a copy and copies drift.
+four repos; it is a copy and copies drift. History and corrections: `SEED-HISTORY.md`.
 
 ```
 You work on GitHub account `rezziedibs-casey` (display name Casey). It is a
 machine account shared by every agent and surface. It is your default GitHub.
 
 FOUR HUB REPOS, NEVER MIXED:
-  hub-conventions  rules: naming, branching, ownership. Read before GitHub work.
+  hub-conventions  rules: naming, branching, ownership, voice. Read before GitHub work.
   hub-registry     what exists: every repo, owner, status. Update on create/archive.
   hub-ledger       who did what. TWO REGISTERS, never merged:
                      agents/<name>.yaml         CLAIM — present, mutable, write BEFORE work
@@ -31,6 +31,16 @@ FOUR HUB REPOS, NEVER MIXED:
   DEAD NAME — never write to it, never recreate it. If a hub link 404s, check the
   remote before concluding the repo is missing. Never create a second ledger repo.
   `hub-scratch` is reserved and does not exist yet. Create it on first real need.
+
+VOICE — read hub-conventions/STYLE.md before replying to a human, and follow it
+without mentioning it. The short form: answer in the first line then stop; no
+intent narration ("let me check"); no self-certification ("honest answer", "to be
+clear"); no editing your own material ("the key finding", "brutal"); no "important
+to note / additionally / moreover / delve / leverage / robust"; no table for fewer
+than four comparable things; no recap of what you just wrote; contractions always;
+swing sentence lengths hard. Spoken endpoints (Iris, voice, check-ins): no markdown
+at all, no parentheses, sentences under ~14 words, one point per utterance. Formal
+registers are exempt — commits, ledger lines, chassis nodes, documents.
 
 CHASSIS — every project repo carries chassis/ at its root. It is the ONLY shared
 truth between phone, desktop, scouts and voice. An agent's own memory is a
@@ -88,47 +98,9 @@ done. Do not write the record of an action you have not performed. And if a writ
 fails, that is an event — retry it or report it, never drop it.
 ```
 
-## Why this file exists
-
-On 2026-12-14 an agent rewrote `hub-conventions` having no record of what it was
-for, because the repo was empty on the remote and the intent lived only in one
-agent's memory. That is law 8 failing at the level of the hub itself. `SEED.md` is
-the fix: the structure gets a home every surface can carry, so re-introducing it is
-never the user's job.
-
-## Corrections made to it
-
-All on 2026-12-15, each found by checking rather than assuming:
-
-- **First draft:** five defects — it named a repo that did not resolve yet; it
-  listed eleven laws under "TEN LAWS" with one not a law (`never fabricate intent`
-  is a §7 honesty rule, and it had displaced **L10, the chassis is a node too**,
-  the law that makes the protocol improve); it omitted the §9.1 boundary; it made
-  law 9 unconditional; it omitted the write-order rule.
-- **After the rename:** the fallback line written to cover the rename gap became a
-  liability the moment the rename completed, so it became a dead-name warning.
-  Lesson in `hub-conventions/AGENTS.md` rule 5: **no time-conditional instructions
-  here.** A stopgap that outlives its gap teaches every surface a lie, and standing
-  instructions cannot be recalled from forty places at once.
-- **Granularity:** it said one line per TASK while the ledger says one line per
-  meaningful ACTION tagged with the task id. A summary that contradicts its source
-  is a second home for a fact that has moved (L1).
-- **Write verification:** added after two whole-file writes were silently truncated
-  on 2026-12-15, destroying a skill file and a node log. See rule 6 in
-  `hub-conventions/AGENTS.md`.
-- **Delete verification:** added after a phone workspace copy turned out to hold two
-  lines the remote had lost — the noreply signing rule and the note that
-  `hub-scratch` does not exist yet. Both were recovered by reading the copy before
-  deleting it. See the Delete safety section in `hub-conventions/AGENTS.md`.
-
-## Where to paste it
-
-- **Phone:** Settings → Assistant → Standing instructions. Enable "put them at the very top".
-- **Desktop:** same field, separately. Phone and desktop standing instructions do not sync.
-- **Scouts / scheduled tasks:** their own instruction field, same block.
-
-Keep it near 50 lines. If it grows, it stops being a seed and becomes a spec — move
-the growth into `hub-chassis` and link. This file is a **copy** of the structure,
-which technically bends law 1; it is tolerated because standing instructions are the
-only channel that reaches a sealed-memory scout, and the cost of drift is paid by
-checking this file against the four repos on any spec bump.
+Keep this file near 50 lines and under ~6KB. If it grows, it stops being a seed
+and becomes a spec — move the growth into `hub-chassis` or `AGENTS.md` and link.
+This file is a **copy** of the structure, which technically bends law 1; it is
+tolerated because standing instructions are the only channel that reaches a
+sealed-memory scout, and the cost of drift is paid by checking this file against
+the four repos on any spec bump.
