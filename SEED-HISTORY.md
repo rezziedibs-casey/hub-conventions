@@ -14,6 +14,21 @@ Standing instructions are the only channel that reaches a sealed-memory scout,
 which is why the VOICE clause has to live in the block rather than only in
 `STYLE.md`.
 
+## Which file to paste
+
+Paste the fenced block from `SEED.md`. Do not paste `AGENTS.md`: that file is the
+full reference and is read, not pasted. `hub-conventions/README.md` points at
+AGENTS.md and does not list SEED.md, so treat this section as the routing answer.
+
+On the phone the paste buffer is `workspace/github/SEED.txt`, plain text, ASCII
+only, byte-identical to the fenced block. It is a deployment artifact, not a
+second source: if it and SEED.md disagree, SEED.md wins and the buffer is a bug.
+
+**Do not paste an older copy.** Drafts before 2026-12-17 tell agents to fall back
+to `hub-work`, a dead name; to write one event line per task instead of per
+action; and carry no VOICE clause. A stale seed is worse than no seed because it
+reads as authority.
+
 ## Why SEED.md exists
 
 On 2026-12-14 an agent rewrote `hub-conventions` having no record of what it was
@@ -72,3 +87,24 @@ The general lesson, worth keeping: **a summary file grows by absorbing the mater
 it was meant to keep out.** SEED.md was written to be short and had quietly become
 130 lines, because every "why" wanted to live next to the "what". Anything that
 explains a rule belongs in a sibling file, not inside the thing agents paste.
+
+## 2026-12-21 — the seed fell behind its own copy
+
+The phone paste buffer was rebuilt that day with five voice bans the remote seed
+did not have: rule of three, em-dash asides in every sentence, bold on the first
+phrase of every bullet, citation strings in prose, and "hope that helps". They came
+out of `STYLE.md` and never made it into the block, so the file declaring itself
+canonical was the weaker of the two. An agent following that rule literally pasted
+the worse voice clause. Fixed in commit `738cf9e`.
+
+Two structural changes in the same pass. The block went **ASCII only**: the
+2026-12-17 paste arrived in the field with em-dashes, middle dots and section signs
+substituted and newlines collapsed, and a corrupted rule is not a broken link, it
+reads as fact. And the wrapper prose that used to sit above the block, the
+paste-instructions header and the canonical-source footer, moved here. Those are
+notes *about* the block; pasted in, they tell an agent to go read a file it has no
+reason to read.
+
+**The rule this leaves behind: the VOICE clause in SEED.md is a summary of
+STYLE.md and must never be allowed to fall behind it.** A short form with no
+stated parent drifts silently, because nothing fails when a ban is missing.
